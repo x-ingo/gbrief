@@ -765,9 +765,13 @@ class BriefFenster(Adw.ApplicationWindow):
         seite.add(eingabe_gruppe)
 
         status_gruppe = Adw.PreferencesGroup()
-        self._ki_status_zeile = Adw.ActionRow(title="")
-        self._ki_status_zeile.set_visible(False)
-        status_gruppe.add(self._ki_status_zeile)
+        self._ki_status_label = Gtk.Label(label="", wrap=True, selectable=True, xalign=0)
+        self._ki_status_label.set_margin_start(12)
+        self._ki_status_label.set_margin_end(12)
+        self._ki_status_label.set_margin_top(6)
+        self._ki_status_label.set_margin_bottom(6)
+        self._ki_status_label.set_visible(False)
+        status_gruppe.add(self._ki_status_label)
         seite.add(status_gruppe)
 
         toolbar_view.set_content(seite)
@@ -781,20 +785,20 @@ class BriefFenster(Adw.ApplicationWindow):
                 return
             stil = ai_generator.STILE[stil_zeile.get_selected()]
             generieren_btn.set_sensitive(False)
-            self._ki_status_zeile.set_title("Generiere Text …")
-            self._ki_status_zeile.set_visible(True)
+            self._ki_status_label.set_label("Generiere Text …")
+            self._ki_status_label.set_visible(True)
 
             def _callback(text, fehler):
                 def _im_hauptthread():
                     generieren_btn.set_sensitive(True)
-                    self._ki_status_zeile.set_visible(False)
+                    self._ki_status_label.set_visible(False)
                     if text:
                         buf = self._source_buffer
                         buf.set_text(text)
                         dialog.close()
                     else:
-                        self._ki_status_zeile.set_title(fehler or "Unbekannter Fehler")
-                        self._ki_status_zeile.set_visible(True)
+                        self._ki_status_label.set_label(fehler or "Unbekannter Fehler")
+                        self._ki_status_label.set_visible(True)
                 GLib.idle_add(_im_hauptthread)
 
             ai_generator.generiere_text(api_key, stichpunkte, stil, _callback)

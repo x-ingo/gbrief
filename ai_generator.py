@@ -9,8 +9,8 @@ from database import DB_PATH
 CONFIG_PATH = DB_PATH.parent / "config.json"
 
 GEMINI_URL = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.0-flash:generateContent?key={api_key}"
+    "https://generativelanguage.googleapis.com/v1/models/"
+    "gemini-2.5-flash-lite:generateContent?key={api_key}"
 )
 
 STILE = [
@@ -24,10 +24,14 @@ STILE = [
 SYSTEM_PROMPT = (
     "Du bist ein Assistent, der professionelle deutsche Geschäftsbriefe verfasst. "
     "Schreibe ausschließlich den Fließtext des Briefes – ohne Anrede, ohne Grußformel, "
-    "ohne Betreffzeile. Verwende korrektes Deutsch und einen dem gewünschten Stil "
-    "entsprechenden Ton. Nutze bei Bedarf LaTeX-Formatierungen wie \\textbf{}, "
+    "ohne Abschiedsformel, ohne Betreffzeile. "
+    "Fasse dich kurz und prägnant, ohne ausschweifende Formulierungen. "
+    "Verwende korrektes Deutsch und einen dem gewünschten Stil entsprechenden Ton. "
+    "Nutze bei Bedarf LaTeX-Formatierungen wie \\textbf{}, "
     "\\textit{}, \\begin{itemize}...\\end{itemize} oder "
-    "\\begin{enumerate}...\\end{enumerate}."
+    "\\begin{enumerate}...\\end{enumerate}. "
+    "Trenne Absätze durch eine Leerzeile. "
+    "Verwende \\\\\\\\ für einen einfachen Zeilenumbruch innerhalb eines Absatzes."
 )
 
 
