@@ -8,27 +8,50 @@ gbrief greift die Idee von [tk-brief](https://github.com/ralfm/tk-brief) von Ral
 
 ## Bedienung
 
-Die Oberfläche ist zweigeteilt: links die Eingabe, rechts die Live-Vorschau des fertigen Briefes als PDF.
+Die Oberfläche ist zweigeteilt: links die Eingabe, rechts die Live-Vorschau des fertigen Briefes.
 
-**Absender** – Oben links wählt man ein gespeichertes Absenderprofil (hier: *Maria Musterhaus*) aus dem Dropdown. Über die Schaltflächen daneben lassen sich Profile anlegen und bearbeiten, inklusive optionalem Firmenlogo.
+**Absender und Empfänger** – Oben links wählt man einen gespeicherten Absender und einen Empfänger.
+Mit **+** legt man neue an, mit dem Stift ändert oder löscht man sie. Die Empfängerliste lässt sich durch
+Tippen durchsuchen. Zum Absender gehören auf Wunsch Telefon, E-Mail und ein Logo (PNG, JPEG oder PDF).
 
-**Empfänger** – Darunter wählt man den Empfänger aus dem Adressbuch (hier: *Max Musterhaus*). Auch hier können Einträge direkt hinzugefügt oder bearbeitet werden.
+**Brief** – Betreff, Anrede und Grußformel. Anrede und Grußformel sind vorausgefüllt.
 
-**Briefkopf** – Anrede und Grußformel sind vorausgefüllt (*Sehr geehrte Damen und Herren* / *Mit freundlichen Grüßen*) und lassen sich jederzeit anpassen.
+**Brieftext** – Ganz normaler Text: Alle Zeichen wie `&`, `%`, `#` oder `€` erscheinen so, wie man sie
+tippt. Hervorheben und gliedern geht mit wenigen Zeichen, die auch die Knöpfe über dem Textfeld einfügen:
 
-**Texteditor** – Der große Bereich darunter nimmt den Brieftext auf. Die Formatierungsleiste bietet schnelle Eingabe von Fettdruck, Kursiv, Unterstrichen, Absätzen, Aufzählungen, Anführungszeichen und mehr – alles als LaTeX-Befehle. Der **KI**-Button öffnet den Dialog *Text mit KI generieren*: Stichpunkte eingeben, Stil wählen (formell, freundlich, sachlich …) und den fertigen Text per Klick auf *Generieren* erzeugen lassen. Dafür wird ein kostenloser Google Gemini API-Key benötigt, den man unter [aistudio.google.com](https://aistudio.google.com) erstellen kann. Beim ersten Klick auf *KI* wird der Key einmalig abgefragt und lokal gespeichert.
+| Schreibweise | Ergebnis |
+|---|---|
+| `**fett**` | **fett** (Strg+B) |
+| `*kursiv*` | *kursiv* (Strg+I) |
+| `__unterstrichen__` | unterstrichen (Strg+U) |
+| Zeile beginnt mit `- ` | Aufzählung |
+| Zeile beginnt mit `1. ` | Nummerierung |
+| Leerzeile | neuer Absatz |
 
-**PDF-Vorschau** – Rechts erscheint der fertige Brief in Echtzeit. Die Zoom-Steuerung in der Mitte der Toolbar passt die Ansicht an; Speichern, Drucken und manuelles Neu-Kompilieren sind als Schaltflächen oben rechts erreichbar.
+Gedankenstrich, Anführungszeichen und Auslassungspunkte stehen im Menü **Einfügen**.
+
+**Textvorschlag** – Der Knopf *Textvorschlag …* formuliert aus Stichpunkten einen Brieftext mit Google
+Gemini. Dafür braucht man einen eigenen, kostenlosen API-Schlüssel von
+[aistudio.google.com](https://aistudio.google.com) (einzutragen unter *Menü → Einstellungen*). An Google gehen
+nur die Stichpunkte und der gewählte Ton – keine Anschriften und kein Brieftext. Ist schon Text da, fragt
+gbrief, ob ersetzt oder eingefügt werden soll; *Rückgängig* im Hinweis stellt den alten Text wieder her.
+
+**Vorschau, Speichern, Drucken** – Die Vorschau erneuert sich kurz nach jeder Eingabe. *PDF speichern*
+(Strg+S) und Drucken (Strg+P) sitzen oben rechts; der Dateiname wird vorgeschlagen. Alle Tastenkürzel zeigt
+*Menü → Tastenkürzel* (Strg+?).
 
 ## Features
 
-- Absender-Verwaltung mit optionalem Firmenlogo
-- Empfänger-Adressbuch mit Dropdown-Auswahl
-- Live-Vorschau des fertigen Briefes als PDF
-- KI-Textgenerierung via Google Gemini (optional, eigener API-Key)
-- Formatierungsleiste für gängige LaTeX-Befehle
+- Briefsatz nach DIN 5008 mit KOMA-Script `scrlttr2`, Live-Vorschau
+- Absender mit Telefon, E-Mail und Logo; durchsuchbares Empfänger-Adressbuch
+- Einfache Auszeichnung statt LaTeX – Sonderzeichen machen nichts kaputt
+- Textvorschläge via Google Gemini (optional, eigener Schlüssel)
+- Tastenkürzel für alle wichtigen Aktionen, heller und dunkler Stil
 - Sitzungsspeicherung (letzter Zustand wird wiederhergestellt)
 - Lokale Datenhaltung in `~/.local/share/gbrief/`
+
+**Hinweis zum Umstieg von 1.0.x:** Brieftexte mit LaTeX-Befehlen (`\textbf{…}`, `itemize` …) aus der letzten
+Sitzung werden beim ersten Start einmalig in die neue Schreibweise überführt.
 
 ## Installation
 
@@ -45,7 +68,7 @@ Danach ist gbrief im Anwendungsmenü unter **Büro** zu finden und per Terminal 
 
 ### Aus dem Quellcode starten
 
-**Voraussetzungen:**
+**Voraussetzungen:** GTK 4 und libadwaita ab 1.6 (z. B. Debian 13, Ubuntu 25.04 oder neuer).
 
 ```bash
 sudo apt-get install \
@@ -72,7 +95,7 @@ Alle Nutzerdaten liegen ausschließlich lokal:
 |---|---|
 | `~/.local/share/gbrief/gbrief.db` | Absender und Empfänger (SQLite) |
 | `~/.local/share/gbrief/session.json` | Letzter Sitzungszustand |
-| `~/.local/share/gbrief/config.json` | Optionaler Gemini API-Key |
+| `~/.local/share/gbrief/config.json` | Optionaler Gemini API-Key (nur für den Benutzer lesbar) |
 
 ## Technologie
 
@@ -81,6 +104,18 @@ Alle Nutzerdaten liegen ausschließlich lokal:
 - [Poppler](https://poppler.freedesktop.org/) – PDF-Vorschau
 - [KOMA-Script scrlttr2](https://www.ctan.org/pkg/koma-script) – Briefsatz mit LaTeX
 - [latexmk](https://ctan.org/pkg/latexmk) – LaTeX-Kompilierung
+
+## Entwicklung
+
+```bash
+python3 -m pytest -q tests        # Tests (Oberflächentests nur mit grafischer Sitzung)
+uvx ruff@0.17.6 check .           # Lint
+tools/prozess check               # Regeln des gemeinsamen Vorgehens
+python3 tools/bildschirmfoto.py Screenshot.png   # Screenshot mit Beispieldaten
+```
+
+Anforderungen, Gestaltung und Architektur stehen unter [`docs/`](docs/), der Stand in [`STATUS.md`](STATUS.md),
+Änderungen im [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Lizenz
 

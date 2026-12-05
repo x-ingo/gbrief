@@ -16,28 +16,9 @@ kann die Zeile entfallen.
 
 | ID | Art | wann/womit | Bemerkung |
 |---|---|---|---|
-| SWR-1 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-2 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-3 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-4 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-5 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-6 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-7 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-8 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-9 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-10 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-11 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-12 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-13 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-14 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-15 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-16 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-17 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-18 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-19 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-20 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-21 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-22 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-23 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-24 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
-| SWR-25 | offen | noch nicht geprüft (Anschluss 2026-12-05) | |
+| SWR-1 | durchsicht | 2026-12-05, Sichtprüfung mit `tools/bildschirmfoto.py` | Seitengröße und Lage der Anschrift im Test; DIN-Maße des Anschriftfelds nicht vermessen |
+| SWR-7 | lokal | 2026-12-05, `tests/test_oberflaeche.py` und Bedienung | Verzögerung von 1,2 s nicht gemessen |
+| SWR-9 | offen | Dateidialog und Hinweis „Öffnen“ nicht bedient | Name und Schreibfehler im Test |
+| SWR-10 | offen | Druckdialog nicht bedient | |
+| SWR-12 | lokal | 2026-12-05, `tests/test_oberflaeche.py` | Mit Bildschirmleser (Orca) nicht geprüft |
+| SWR-25 | offen | Release-Workflow läuft erst mit dem Tag v1.1.0 | |

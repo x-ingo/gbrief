@@ -3,8 +3,8 @@
 <!-- prozess:stand:anfang -->
 | | |
 |---|---|
-| Version | **1.0.5** (`main.py`) |
-| Nachweis | 25 Anforderungen: 0 mit Test, 25 von Hand, 0 ohne (Altbestand) |
+| Version | **1.0.5** (`version.py`) |
+| Nachweis | 25 Anforderungen: 24 mit Test, 1 von Hand, 0 ohne (Altbestand) |
 | Ebenen | erfordernis `E`, nutzungsanforderung `NA`, systemanforderung `SWR` |
 | Tests | die Zahl nennt der Lauf (`tools/prozess vorbedingungen`, CI), nicht diese Datei |
 | Vorgehen | Stufe 2, Prozess v1.2.0 (`prozess.toml`) |

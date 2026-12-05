@@ -18,7 +18,8 @@ LaTeX (führt die erzeugte `.tex`-Datei aus; alle Nutzereingaben werden vorher m
 
 | Modul | Zuständig für |
 |---|---|
-| `main.py` | Einstieg, `Adw.Application`, Version, Tastenkürzel, Einrichtung von Icon/.desktop beim Start aus dem Quellverzeichnis |
+| `version.py` | Versionsnummer (einzige Quelle, ADR-2) |
+| `main.py` | Einstieg, `Adw.Application`, Tastenkürzel, Einrichtung von Icon/.desktop beim Start aus dem Quellverzeichnis |
 | `window.py` | `BriefFenster`: Oberfläche, Dialoge, Zustand, Verdrahtung |
 | `auszeichnung.py` | Maskieren für LaTeX, Auszeichnung → LaTeX (SWR-2, SWR-3), Überführung alter LaTeX-Texte (SWR-16), Einfügen von Markierungen (SWR-24) |
 | `latex_builder.py` | Vorlage füllen, `latexmk` im Hintergrund, Arbeitsverzeichnisse, Dateinamen-Vorschlag |
@@ -78,7 +79,7 @@ Die Überführung kennt nur die Befehle, die gbrief selbst eingefügt hat.
 
 **Auslöser:** Anschluss an das Prozess-Repo; die Version stand bisher nur in `debian/changelog` und
 Commit-Betreffs, die App kannte ihre Version nicht.
-**Entscheidung:** `VERSION` in `main.py` ist die Quelle (`tools/prozess version`). `debian/changelog`
+**Entscheidung:** `VERSION` in `version.py` ist die Quelle (`tools/prozess version`). `debian/changelog`
 wird nicht von Hand angehoben; der Release-Workflow trägt die Version aus dem Tag ein.
 **Verworfen:** `debian/changelog` als zweite Quelle — `tools/prozess version` würde den obersten
 Eintrag umbenennen statt einen neuen anzulegen.
