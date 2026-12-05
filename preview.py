@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Ingo
 import gi
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Poppler", "0.18")
-from gi.repository import Gtk, Poppler, GLib
+from gi.repository import GLib, Gtk, Poppler
 
 
 class PdfVorschau(Gtk.ScrolledWindow):
@@ -24,15 +25,23 @@ class PdfVorschau(Gtk.ScrolledWindow):
 
         self._info_label = Gtk.Label()
         self._info_label.set_wrap(True)
-        self._info_label.set_valign(Gtk.Align.CENTER)
-        self._info_label.set_halign(Gtk.Align.CENTER)
-        self._info_label.set_margin_start(20)
-        self._info_label.set_margin_end(20)
+        self._info_label.set_justify(Gtk.Justification.CENTER)
+        self._info_label.add_css_class("title-4")
 
-        self._platzhalter = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        # Fachmeldung von LaTeX: markier- und kopierbar (SWR-8)
+        self._details_label = Gtk.Label(selectable=True, wrap=True, xalign=0)
+        self._details_label.add_css_class("monospace")
+        self._details_label.add_css_class("dim-label")
+        self._details_label.set_visible(False)
+
+        self._platzhalter = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self._platzhalter.set_vexpand(True)
         self._platzhalter.set_hexpand(True)
+        self._platzhalter.set_valign(Gtk.Align.CENTER)
+        self._platzhalter.set_margin_start(24)
+        self._platzhalter.set_margin_end(24)
         self._platzhalter.append(self._info_label)
+        self._platzhalter.append(self._details_label)
 
         self.set_child(self._platzhalter)
 
@@ -51,18 +60,30 @@ class PdfVorschau(Gtk.ScrolledWindow):
             self.set_child(self._zeichenflaeche)
             # Breite erst nach dem nächsten Layout-Durchlauf korrekt → idle_add
             GLib.idle_add(self.zoom_an_breite_anpassen)
-        except Exception as e:
-            self.zeige_fehler(str(e))
+        except GLib.Error as e:
+            self.zeige_fehler("Die Vorschau konnte nicht geladen werden.", str(e))
 
-    def zeige_fehler(self, meldung: str):
+    def zeige_fehler(self, meldung: str, details: str = ""):
+        """Zeigt einen verständlichen Satz und darunter die Fachmeldung."""
         self._dokument = None
-        self._info_label.set_label(f"Fehler:\n{meldung}")
+        self._info_label.set_label(meldung)
+        self._details_label.set_label(details)
+        self._details_label.set_visible(bool(details))
         self.set_child(self._platzhalter)
 
     def zeige_info(self, meldung: str):
         self._dokument = None
         self._info_label.set_label(meldung)
+        self._details_label.set_visible(False)
         self.set_child(self._platzhalter)
+
+    @property
+    def zoom(self) -> float:
+        return self._zoom
+
+    @property
+    def hat_dokument(self) -> bool:
+        return self._dokument is not None
 
     def setze_zoom(self, zoom: float, auto: bool = False):
         self._auto_fit = auto

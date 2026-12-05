@@ -12,9 +12,9 @@ ab = "a2a1a32"         # ab hier gelten Conventional Commits; Älteres ist Altbe
 [changelog]
 datei = "CHANGELOG.md"
 
-# Einzige Versionsquelle. debian/changelog schreibt der Release-Workflow (dch) aus dem Tag fort.
+# Einzige Versionsquelle (ADR-2). debian/changelog schreibt der Release-Workflow (dch) aus dem Tag fort.
 [[version]]
-datei = "main.py"
+datei = "version.py"
 muster = '^VERSION = "([0-9]+\.[0-9]+\.[0-9]+)"'
 
 [ebenen]
