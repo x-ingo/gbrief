@@ -21,4 +21,4 @@ kann die Zeile entfallen.
 | SWR-9 | offen | Dateidialog und Hinweis „Öffnen“ nicht bedient | Name und Schreibfehler im Test |
 | SWR-10 | offen | Druckdialog nicht bedient | |
 | SWR-12 | lokal | 2026-12-05, `tests/test_oberflaeche.py` | Mit Bildschirmleser (Orca) nicht geprüft |
-| SWR-25 | offen | Release-Workflow läuft erst mit dem Tag v1.1.0 | |
+| SWR-25 | live | 2026-12-05, Release v1.1.0: Workflow baute `gbrief_1.1.0_all.deb` (Version 1.1.0, alle Module enthalten, per `dpkg-deb` geprüft) | |
