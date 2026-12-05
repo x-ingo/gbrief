@@ -8,8 +8,11 @@ import time
 import pytest
 
 gi = pytest.importorskip("gi")
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
+try:
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Adw", "1")
+except ValueError:
+    pytest.skip("GTK 4 / libadwaita nicht installiert", allow_module_level=True)
 from gi.repository import Adw, Gdk, GLib, Gtk
 
 if not Gtk.init_check() or Gdk.Display.get_default() is None:
