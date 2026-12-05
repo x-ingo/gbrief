@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Startet das Prozess-Werkzeug in genau der Fassung, die prozess.toml festhält.
+# Diese Datei ist in jedem Projekt gleich (Vorlage: vorlagen/tools-prozess im
+# Prozess-Repo) und wird nicht angepasst.
+#
+# Die Fassung kommt aus dem lokalen Klon des Prozess-Repos (PROZESS_HOME,
+# Vorgabe ~/Entwicklung/prozess; fehlt er, wird er geklont) und liegt danach
+# unter ~/.cache/prozess/<Fassung>/. Fassungen sind Tags und ändern sich nicht.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+ref=$(sed -nE '/^\[prozess\]/,/^\[[a-z]/ s/^version *= *"([^"]+)".*/\1/p' prozess.toml | head -1)
+[ -n "$ref" ] || { echo "prozess.toml: [prozess] version fehlt" >&2; exit 1; }
+
+# Für die Arbeit am Werkzeug selbst: PROZESS_SKRIPT=/pfad/zu/prozess.py
+if [ -n "${PROZESS_SKRIPT:-}" ]; then exec python3 "$PROZESS_SKRIPT" "$@"; fi
+
+home=${PROZESS_HOME:-$HOME/Entwicklung/prozess}
+skript=${XDG_CACHE_HOME:-$HOME/.cache}/prozess/$ref/prozess.py
+if [ ! -s "$skript" ]; then
+  [ -d "$home/.git" ] || git clone -q "${PROZESS_REPO:-https://github.com/x-ingo/prozess.git}" "$home"
+  git -C "$home" rev-parse -q --verify "refs/tags/$ref" >/dev/null || git -C "$home" fetch -q --tags
+  mkdir -p "$(dirname "$skript")"
+  git -C "$home" show "$ref:prozess.py" > "$skript.tmp" && mv "$skript.tmp" "$skript"
+fi
+exec python3 "$skript" "$@"

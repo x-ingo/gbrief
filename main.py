@@ -17,6 +17,7 @@ gi.require_version("Poppler", "0.18")
 from gi.repository import Gtk, Adw, Gdk
 from window import BriefFenster
 
+VERSION = "1.0.5"
 APP_ID    = "de.xhomie.gbrief"
 SKRIPT    = Path(__file__).resolve()
 ICON_SRC  = SKRIPT.parent / "gbrief.svg"

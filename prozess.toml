@@ -1,0 +1,34 @@
+# prozess.toml – welche Fassung und Stufe des gemeinsamen Vorgehens hier gilt
+# und wo dieses Projekt seine Dinge hat. Regeln: PROZESS.md (Kern) und die Phasen-Dateien im Prozess-Repo.
+
+[prozess]
+name = "gbrief"
+version = "v1.2.0"     # Fassung des Prozess-Repos (Tag). Muss zur Action-Version im Workflow passen.
+stufe = 2              # Desktop-App mit Nutzern (Releases als .deb auf GitHub); läuft nicht als Dienst
+
+[commits]
+ab = "a2a1a32"         # ab hier gelten Conventional Commits; Älteres ist Altbestand
+
+[changelog]
+datei = "CHANGELOG.md"
+
+# Einzige Versionsquelle. debian/changelog schreibt der Release-Workflow (dch) aus dem Tag fort.
+[[version]]
+datei = "main.py"
+muster = '^VERSION = "([0-9]+\.[0-9]+\.[0-9]+)"'
+
+[ebenen]
+erfordernis = { kuerzel = "E", datei = "docs/anforderungen.md" }
+nutzungsanforderung = { kuerzel = "NA", datei = "docs/anforderungen.md" }
+systemanforderung = { kuerzel = "SWR", datei = "docs/anforderungen.md" }
+
+[nachweis]
+id = 'SWR-\d+'
+tests = ["tests"]
+von_hand = "docs/nachweise.md"
+[[nachweis.quelle]]
+datei = "docs/anforderungen.md"
+muster = '^\| (SWR-\d+) \|'
+
+[stand]
+datei = "STATUS.md"
