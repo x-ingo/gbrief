@@ -3,7 +3,7 @@
 <!-- prozess:stand:anfang -->
 | | |
 |---|---|
-| Version | **1.0.5** (`version.py`) |
+| Version | **1.1.0** (`version.py`) |
 | Nachweis | 25 Anforderungen: 24 mit Test, 1 von Hand, 0 ohne (Altbestand) |
 | Ebenen | erfordernis `E`, nutzungsanforderung `NA`, systemanforderung `SWR` |
 | Tests | die Zahl nennt der Lauf (`tools/prozess vorbedingungen`, CI), nicht diese Datei |

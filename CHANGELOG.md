@@ -5,6 +5,8 @@ Versionen nach [SemVer](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.1.0] – 2026-12-05
+
 ### Hinzugefügt
 - Einfache Auszeichnung im Brieftext: `**fett**`, `*kursiv*`, `__unterstrichen__`, Aufzählung mit `- `,
   Nummerierung mit `1. `, Leerzeile für Absätze. Texte aus 1.0.x werden einmalig überführt.
