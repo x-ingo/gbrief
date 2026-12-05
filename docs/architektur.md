@@ -86,6 +86,21 @@ Eintrag umbenennen statt einen neuen anzulegen.
 **Geprüft:** `tools/prozess check` lokal; Workflow beim Release 1.1.0.
 **Grenzen:** Ein lokales `dpkg-buildpackage` ohne `dch` baut die Version aus `debian/changelog`.
 
+### ADR-3 — `prozess check` nur lokal, nicht in der CI (2026-12-05, Abweichung von PROZESS.md „Immer“ Nr. 4)
+
+**Auslöser:** Der Workflow `prozess.yml` scheiterte am 2026-12-05 mit „Unable to resolve action
+`x-ingo/prozess`, not found“: gbrief ist öffentlich, das Prozess-Repo privat, und ein öffentliches Repo darf
+keine Action aus einem privaten Repo verwenden. Auch `tools/prozess` kann das private Repo in der CI nicht
+klonen.
+**Entscheidung (des Nutzers):** Der Workflow wird entfernt. `tools/prozess check` läuft vor jedem Push im
+pre-push-Hook (`tools/prozess einrichten`) und vor jedem Commit von Hand. Analyse (ruff) und Tests laufen
+weiter in der CI.
+**Verworfen:** Prozess-Repo öffentlich machen — Entscheidung des Nutzers dagegen. Ein Zugriffstoken für das
+private Repo in der CI — ein Geheimnis mehr in einem öffentlichen Repo für eine Prüfung, die lokal schon läuft.
+**Geprüft:** pre-push-Hook lief bei jedem Push am 2026-12-05 (0 Brüche).
+**Grenzen:** Ein Push aus einem Klon ohne eingerichtete Hooks oder mit `--no-verify` wird nicht geprüft;
+Pull Requests von außen ebenfalls nicht.
+
 ## 8 Offene Punkte
 
 - Test mit Bildschirmleser (Orca) steht aus (E-10).
