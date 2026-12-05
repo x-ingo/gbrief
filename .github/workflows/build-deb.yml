@@ -22,13 +22,18 @@ jobs:
         id: version
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
+      - name: Tag und version.py müssen übereinstimmen
+        run: |
+          grep -qx 'VERSION = "${{ steps.version.outputs.version }}"' version.py || {
+            echo "Tag ${{ github.ref_name }} passt nicht zu version.py"; exit 1; }
+
       - name: Versionsnummer in debian/changelog eintragen
         run: |
           sudo apt-get install -y devscripts
           DEBEMAIL="xhomie.de@gmail.com" DEBFULLNAME="Ingo" \
             dch --newversion "${{ steps.version.outputs.version }}" \
                 --distribution unstable \
-                "Release ${{ github.ref_name }}"
+                "Release ${{ github.ref_name }}, siehe CHANGELOG.md"
 
       - name: Paket bauen
         run: dpkg-buildpackage -us -uc -b -d

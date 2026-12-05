@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest (ohne Anzeige)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # TeX Live und poppler-utils, damit die Satz-Tests gegen echtes latexmk laufen.
+      # Die Oberflächentests brauchen eine Anzeige und werden hier übersprungen.
+      - name: Abhängigkeiten installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-pytest latexmk texlive-latex-recommended texlive-lang-german \
+            texlive-fonts-recommended lmodern poppler-utils
+      - name: pytest
+        run: python3 -m pytest -q -rs tests
